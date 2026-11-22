@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Cliente</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Detalle de Cliente</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ clientes.user }}
+            </div>
+            <div class="card-body">                                
+                <h6 class="card-title">Direccion:</h6>
+                <p class="card-text">{% if clientes.direccion %}{{ clientes.direccion }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">N° Domicilio:</h6>
+                <p class="card-text">{% if clientes.numero_domicilio %}{{ clientes.numero_domicilio }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Provincia:</h6>
+                <p class="card-text">{% if clientes.provincia %}{{ clientes.provincia }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Telefono:</h6>
+                <p class="card-text">{% if clientes.telefono %}{{ clientes.telefono }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">Habilitado:</h6>
+                <p class="card-text">{% if clientes.habilitado %}{{ clientes.habilitado }}{% else %}--{% endif %}</p>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ cliente.user }}
+            </div>
+        </div>
+        <a href="{% url 'lista_cliente' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}

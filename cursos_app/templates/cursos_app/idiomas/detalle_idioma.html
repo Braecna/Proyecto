@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Idioma</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Detalle de Idioma</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ idioma.nombre_espanol }} | {{ idioma.nombre_nativo  }}
+            </div>
+            <div class="card-body">
+                <h6 class="card-title">ID de Idioma:</h6>
+                <p class="card-text">{% if idioma.idioma_id %}{{ idioma.idioma_id }}{% else %}--{% endif %}
+                </p>
+
+                <h6 class="card-title">Sigla:</h6>
+                <p class="card-text">{% if idioma.sigla %}{{ idioma.sigla }}{% else %}--{% endif %}
+                </p>
+            
+                <h6 class="card-title">Habilitado:</h6>
+                <p class="card-text">{% if idioma.habilitado %}{{ idioma.habilitado }}{% else %}--{% endif %}</p>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ idioma.nombre_espanol }} | {{ idioma.nombre_nativo  }}
+            </div>
+        </div>
+        <a href="{% url 'lista_idioma' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -13,8 +13,8 @@
 <div class="container">
     <h3>Listado de Países</h3>
     <br>
-    <a href="{% url 'crear_pais' %}"  type="button" class="btn btn-primary">Agregar País</a>
-    <a href="{#}" type="button" class="btn btn-secondary">Eliminar Países</a>
+    <a href="{% url 'crear_pais' %}"  type="button" class="btn btn-success">Agregar País</a>
+
 
 
     <table id="paises" class="table table-hover dt-left">
@@ -57,6 +57,12 @@
                             <li>ID: {{ pais.pais_id }}</li>
                             <li>Nombre: {{ pais.nombre_pais }}</li>
                         </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_pais' pais.pais_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_pais' pais.pais_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_pais' pais.pais_id %}" class="btn btn-warning w-100 {% if pais.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_pais' pais.pais_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
                     </div>
 
                     <div class="card-footer text-body-secondary">

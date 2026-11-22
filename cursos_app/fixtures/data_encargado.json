@@ -1,0 +1,50 @@
+[
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 1,
+        "fields": {
+            "profesor": 1,
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 2,
+        "fields": {
+            "profesor": 2,
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 3,
+        "fields": {
+            "profesor": 3,
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 4,
+        "fields": {
+            "profesor": 4,
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 5,
+        "fields": {
+            "profesor": 5,
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.encargado_curso",
+        "pk": 6,
+        "fields": {
+            "profesor": 6,
+            "habilitado": true
+        }
+    }
+]

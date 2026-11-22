@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Clientes</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/clientes/clientes.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Clientes</h3>
+    <br>
+    <a href="{% url 'crear_cliente' %}"  type="button" class="btn btn-success">Agregar Cliente</a>
+
+
+
+    <table id="clientes" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Direccion</th>
+                <th>N° Domicilio</th>
+                <th>Provincia</th>
+                <th>Telefono</th>
+                <th>Habilitado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for cliente in object_list %}
+            <tr>
+                <td>{{ cliente.user }}</td>
+                <td>{{ cliente.direccion }}</td>
+                <td>{{ cliente.numero_domicilio }}</td>
+                <td>{{ cliente.provincia }}</td>
+                <td>{{ cliente.telefono }}</td>
+                <td>{{ cliente.habilitado }}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th>Usuario</th>
+                <th>Direccion</th>
+                <th>N° Domicilio</th>
+                <th>Provincia</th>
+                <th>Telefono</th>
+                <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for cliente in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ cliente.user }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ cliente.user }}</h5>
+                        <ul>
+                            <li>Usuario: {{ cliente.user }}</li>
+                            <li>Dirección: {{ cliente.direccion }}</li>
+                            <li>N° Domicilio: {{ cliente.numero_domicilio }}</li>
+                            <li>Provincia: {{ cliente.provincia }}</li>
+                            <li>Telefono: {{ cliente.telefono }}</li>
+                            <li>Habilitado: {{ cliente.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_cliente' cliente.id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_cliente' cliente.id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_cliente' cliente.id %}" class="btn btn-warning w-100 {% if cliente.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_cliente' cliente.id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ cliente.user }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Clientes</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Clientes.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Clientes</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

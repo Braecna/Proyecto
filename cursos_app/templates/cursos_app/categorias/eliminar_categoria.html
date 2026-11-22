@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Eliminar Categoria</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Eliminar Categoria</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ categoria.categoria_id }}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">¿Esta seguro de eliminar la categoria: {{ categoria.n_categoria }}?</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">SI, eliminar Categoria</button>
+                    <a href="{% url 'lista_categoria' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ categoria.categoria_id  }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

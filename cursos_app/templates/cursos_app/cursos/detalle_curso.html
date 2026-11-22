@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Curso</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Detalle de Curso</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ curso.n_curso }}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ curso.n_curso }}</h5>
+                <p class="card-text">{% if curso.n_curso %}{{curso.n_curso}}{% endif %}</p>
+                                
+                <h6 class="card-title">ID Curso:</h6>
+                <p class="card-text">{% if curso.curso_id %}{{ curso.curso_id }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">Etiqueta:</h6>
+                <p class="card-text">{% if curso.slug %}{{ curso.slug }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Categoria:</h6>
+                <p class="card-text">{% if curso.categoria %}{{ curso.categoria }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Subtitulo:</h6>
+                <p class="card-text">{% if curso.subtitulo_area %}{{ curso.subtitulo_area }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">Etiqueta valor:</h6>
+                <p class="card-text">{% if curso.badge_tag %}{{ curso.badge_tag }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">nivel:</h6>
+                <p class="card-text">{% if curso.nivel %}{{ curso.nivel }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Modalidad:</h6>
+                <p class="card-text">{% if curso.modalidad %}{{ curso.modalidad }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Fecha de Inicio:</h6>
+                <p class="card-text">{% if curso.fecha_inicio %}{{ curso.fecha_inicio }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Fecha de Termino:</h6>
+                <p class="card-text">{% if curso.fecha_termino %}{{ curso.fecha_termino }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Tiemo de Dedicación:</h6>
+                <p class="card-text">{% if curso.tiempo_ejecucion %}{{ curso.tiempo_ejecucion }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Horas Cronologicas:</h6>
+                <p class="card-text">{% if curso.holas_cronologicas %}{{ curso.holas_cronologicas }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Precio Normal:</h6>
+                <p class="card-text">{% if curso.valor_curso %}{{ curso.valor_curso }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Precio Oferta:</h6>
+                <p class="card-text">{% if curso.precio_promocional %}{{ curso.precio_promocional }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Cuotas:</h6>
+                <p class="card-text">{% if curso.cuotas_info %}{{ curso.cuotas_info }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Código de validación SENCE:</h6>
+                <p class="card-text">{% if curso.codigo_sence %}{{ curso.codigo_sence }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Es validado?:</h6>
+                <p class="card-text">{% if curso.tiene_sence %}{{ curso.tiene_sence }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Acreditación:</h6>
+                <p class="card-text">{% if curso.acreditacion_sec %}{{ curso.acreditacion_sec }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Normativa:</h6>
+                <p class="card-text">{% if curso.normativa_referencia %}{{ curso.normativa_referencia }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Certificación:</h6>
+                <p class="card-text">{% if curso.certificacion_tipo %}{{ curso.certificacion_tipo }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Imagen URL:</h6>
+                <p class="card-text">{% if curso.imagen_url %}{{ curso.imagen_url }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Destacado:</h6>
+                <p class="card-text">{% if curso.destacado %}{{ curso.destacado }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Descripción:</h6>
+                <p class="card-text">{% if curso.descripcion %}{{ curso.descripcion }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Encargado:</h6>
+                <p class="card-text">{% if curso.encargado %}{{ curso.encargado }}{% else %}--{% endif %}</p>
+
+                <h6 class="card-title">Habilitado:</h6>
+                <p class="card-text">{% if curso.habilitado %}{{ curso.habilitado }}{% else %}--{% endif %}</p>
+
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ curso.n_curso }}
+            </div>
+        </div>
+        <a href="{% url 'lista_curso' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -14,15 +14,14 @@
 <div class="container">
     <h3>Listado de Regiones</h3>
     <br>
-    <a href="{% url 'crear_region' %}"  type="button" class="btn btn-primary">Agregar Región</a>
-    <a href="{#}" type="button" class="btn btn-secondary">Eliminar Regiones</a>
-
+    <a href="{% url 'crear_region' %}"  type="button" class="btn btn-success">Agregar Región</a>
     <table id="regiones" class="table table-hover dt-left">
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Nombre Región</th>
                 <th>País</th>
+                <th>Habilitado</th>
             </tr>
         </thead>
 
@@ -32,6 +31,7 @@
                 <td>{{ region.region_id }}</td>
                 <td>{{ region.nombre_region }}</td>
                 <td>{{ region.pais.nombre_pais }}</td>
+                <td>{{ region.habilitado }}</td>
             </tr>
             {% endfor %}
         </tbody>
@@ -41,6 +41,7 @@
                 <th>ID</th>
                 <th>Nombre Región</th>
                 <th>País</th>
+                <th>Habilitado</th>
             </tr>
         </tfoot>
     </table>
@@ -58,9 +59,14 @@
                         <h5 class="card-title">{{ region.nombre_region }}</h5>
                         <ul>
                             <li>ID: {{ region.region_id }}</li>
-                            <li>Nombre: {{ region.nombre_region }}</li>
                             <li>País: {{ region.pais.nombre_pais }}</li>
                         </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_region' region.region_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_region' region.region_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_region' region.region_id %}"{% if region.habilitado %}Deshabilitar{% else %}Habilitar{% endif %} class="btn btn-warning w-100">Deshabilitar</a>
+                            <a href="{% url 'eliminar_region' region.region_id %}" class="btn btn-danger w-100">Eliminar</a>
+                        </div>
                     </div>
 
                     <div class="card-footer text-body-secondary">

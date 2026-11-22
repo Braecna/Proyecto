@@ -1,0 +1,98 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "username": "profesor_salud_clinica",
+            "first_name": "María",
+            "last_name": "Salud",
+            "email": "maria.salud@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "username": "profesor_urgencias",
+            "first_name": "Carlos",
+            "last_name": "Urgencias",
+            "email": "carlos.urgencias@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 3,
+        "fields": {
+            "username": "profesor_tecnologia",
+            "first_name": "Andrea",
+            "last_name": "Tecnología",
+            "email": "andrea.tecnologia@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 4,
+        "fields": {
+            "username": "profesor_gestion",
+            "first_name": "Javier",
+            "last_name": "Gestión",
+            "email": "javier.gestion@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 5,
+        "fields": {
+            "username": "profesor_electricidad",
+            "first_name": "Daniela",
+            "last_name": "Energía",
+            "email": "daniela.energia@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 6,
+        "fields": {
+            "username": "profesor_industria",
+            "first_name": "Rodrigo",
+            "last_name": "Industria",
+            "email": "rodrigo.industria@example.com",
+            "password": "!",
+            "is_staff": false,
+            "is_active": true,
+            "is_superuser": false,
+            "groups": [],
+            "user_permissions": []
+        }
+    }
+]

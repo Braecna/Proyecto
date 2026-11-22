@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Eliminar Encargado</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Eliminar Encargado</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ encargado_curso.profesor }}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">¿Esta seguro de eliminar el encargado: {{ encargado_curso.profesor }}?</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">SI, eliminar Encargado</button>
+                    <a href="{% url 'lista_encargado' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ encargado_curso.profesor  }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import curso, encargado_curso, categoria, Inscripcion, contenido_curso, pais, Idioma, clientes, provincia, region
+from .models import curso, encargado_curso, categoria, Inscripcion, pais, Idioma, clientes, provincia, region
 
 class cursoSerializer(serializers.ModelSerializer):
     class Meta:
@@ -21,10 +21,6 @@ class InscripcionSerializer(serializers.ModelSerializer):
         model = Inscripcion
         fields = '__all__'
 
-class contenido_cursoSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = contenido_curso
-        fields = '__all__'
 
 class paisSerializer(serializers.ModelSerializer):
     class Meta:

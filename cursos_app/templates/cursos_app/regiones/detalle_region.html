@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Regiones</title>
+{% endblock %}
+{% block content %}
+
+<h3>Detalle de Regiones</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ region.nombre_region }}
+            </div>
+            <div class="card-body">                                
+                <h6 class="card-title">ID de Region:</h6>
+                <p class="card-text">{% if region.region_id %}{{ region.region_id }}{% else %}--{% endif %}
+                </p>
+                
+                <h6 class="card-title">pais:</h6>
+                <p class="card-text">{% if region.pais %}{{ region.pais }}{% else %}--{% endif %}</p>
+            </div>
+            <div class="card-footer text-body-secondary"> 
+                {{ region.nombre_region }}
+            </div>
+        </div>
+        <a href="{% url 'lista_region' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}

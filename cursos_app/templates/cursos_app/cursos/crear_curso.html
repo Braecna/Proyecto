@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Crear Curso</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/cursos/cursos.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+
+
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <br>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+{% endblock %}

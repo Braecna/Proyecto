@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Eliminar Pais</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Eliminar Pais</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">¿Esta seguro de eliminar el País: {{ pais.nombre_pais }}?</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">SI, eliminar País</button>
+                    <a href="{% url 'lista_pais' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Cursos</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/cursos/cursos.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Cursos</h3>
+    <br>
+    <a href="{% url 'crear_curso' %}"  type="button" class="btn btn-success">Agregar Curso</a>
+
+
+
+    <table id="curso" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Curso</th>
+                <th>Categoria</th>
+                <th>Modalidad</th>
+                <th>Precio</th>
+                <th>Precio Promoción</th>
+                <th>Sence</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for curso in object_list %}
+            <tr>
+                <td>{{ curso.curso_id }}</td>
+                <td>{{ curso.n_curso }}</td>
+                <td>{{ curso.categoria }}</td>
+                <td>{{ curso.modalidad }}</td>
+                <td>{{ curso.valor_curso }}</td>
+                <td>{{ curso.precio_promocional }}</td>
+                <td>{{ curso.tiene_sence }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Curso</th>
+                <th>Categoria</th>
+                <th>Modalidad</th>
+                <th>Precio</th>
+                <th>Precio Promoción</th>
+                <th>Sence</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for curso in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ curso.n_curso }} {{ curso.modalidad  }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ curso.n_curso }}-{{ curso.modalidad }}</h5>
+                        <ul>
+                            <li>ID: {{ curso.curso_id }}</li>
+                            <li>Nombre Curso: {{ curso.n_curso }}</li>
+                            <li>Modalidad: {{ curso.modalidad }}</li>
+                            <li>Precio: {{ curso.valor_curso }}</li>
+                            <li>Precio Promocion: {{ curso.precio_promocional }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_curso' curso.curso_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_curso' curso.curso_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_curso' curso.curso_id %}" class="btn btn-warning w-100 {% if curso.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_curso' curso.curso_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ curso.n_curso }} {{ curso.modalidad  }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Cursos</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Cursos.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Cursos</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

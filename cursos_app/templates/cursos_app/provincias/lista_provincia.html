@@ -10,81 +10,86 @@
 {% endblock %}
 
 {% block content %}
-    <div class="container">
-        <h3>Listado de Provincias</h3>
-        <br>
-        <a href="{% url 'crear_provincia' %}"  type="button" class="btn btn-primary">Agregar Provincia</a>
-        <a href="{#}" type="button" class="btn btn-secondary">Eliminar Provincias</a>
+<div class="container">
+    <h3>Listado de Provincias</h3>
+    <br>
+    <a href="{% url 'crear_provincia' %}" type="button" class="btn btn-success">Agregar Provincia</a>
 
 
-        <table id="provincias" class="table table-hover dt-left">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Provincia</th>
-                    <th>Region</th>
-                    <th>Habilitado</th>
-                </tr>
-            </thead>
+    <table id="provincias" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Provincia</th>
+                <th>Region</th>
+                <th>Habilitado</th>
+            </tr>
+        </thead>
 
-            <tbody>
-                {% for provincia in object_list %}
-                <tr>
-                    <td>{{ provincia.provincia_id }}</td>
-                    <td>{{ provincia.nombre_provincia }}</td>
-                    <td>{{ provincia.region_id }}</td>
-                    <td>{{ provincia.habilitado }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
+        <tbody>
+            {% for provincia in object_list %}
+            <tr>
+                <td>{{ provincia.provincia_id }}</td>
+                <td>{{ provincia.nombre_provincia }}</td>
+                <td>{{ provincia.region_id }}</td>
+                <td>{{ provincia.habilitado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
 
-            <tfoot>
-                <tr>
-                    <th>ID</th>
-                    <th>Provincia</th>
-                    <th>Region</th>
-                    <th>Habilitado</th>
-                </tr>
-            </tfoot>
-        </table>
+        <tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Provincia</th>
+                <th>Region</th>
+                <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
 
-        <div class="container my-4">
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                {% for provincia in object_list %}
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            {{ provincia.provincia_id }} {{ provincia.nombre_provincia }} {{ provincia.region_id }} 
-                        </div>
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for provincia in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ provincia.nombre_provincia }}
+                    </div>
 
-                        <div class="card-body">
-                            <h5 class="card-title">{{ provincia.nombre_provincia }}</h5>
-                            <ul>
-                                <li>ID: {{ provincia.provincia_id }}</li>
-                                <li>Nombre: {{ provincia.nombre_provincia }}</li>
-                                <li>Region: {{ provincia.region_id }}</li>
-                                <li>Habilitado: {{ provincia.habilitado }}</li>
-                            </ul>
-                        </div>
-
-                        <div class="card-footer text-body-secondary">
-                            {{ provincia.nombre_provincia }}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ provincia.nombre_provincia }}</h5>
+                        <ul>
+                            <li>ID: {{ provincia.provincia_id }}</li>
+                            <li>Nombre: {{ provincia.nombre_provincia }}</li>
+                            <li>Region: {{ provincia.region_id }}</li>
+                            <li>Habilitado: {{ provincia.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_provincia' provincia.provincia_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_provincia' provincia.provincia_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_provincia' provincia.provincia_id %}" class="btn btn-warning w-100 {% if provincia.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_provincia' provincia.provincia_id %}"class="btn btn-danger w-100">Eliminar</a>
                         </div>
                     </div>
-                </div>
-                {% empty %}
-                <div class="col">
-                    <div class="card text-center">
-                        <div class="card-header">Provincias</div>
-                        <div class="card-body">
-                            <h5 class="card-title">No hay datos</h5>
-                            <p class="card-text">No se han encontrado países.</p>
-                        </div>
-                        <div class="card-footer text-body-secondary">Países</div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ provincia.nombre_provincia }}
                     </div>
                 </div>
-                {% endfor %}
             </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Provincias</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Provincias.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Provincias</div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
     </div>
+</div>
 {% endblock %}

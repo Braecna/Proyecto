@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Idiomas</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/idiomas/idiomas.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Idiomas</h3>
+    <br>
+    <a href="{% url 'crear_idioma' %}"  type="button" class="btn btn-success">Agregar idioma</a>
+
+
+
+    <table id="idiomas" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sigla</th>
+                <th>Nombre en Español</th>
+                <th>Nombre Nativo</th>
+                <th>Habilitado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for idioma in object_list %}
+            <tr>
+                <td>{{ idioma.idioma_id }}</td>
+                <td>{{ idioma.sigla }}</td>
+                <td>{{ idioma.nombre_espanol }}</td>
+                <td>{{ idioma.nombre_nativo }}</td>
+                <td>{{ idioma.habilitado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Sigla</th>
+                <th>Nombre en Español</th>
+                <th>Nombre Nativo</th>
+                <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for idioma in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ idioma.nombre_espanol }} | {{ idioma.nombre_nativo  }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ idioma.nombre_espanol }}-{{ idioma.nombre_nativo }}</h5>
+                        <ul>
+                            <li>ID: {{ idioma.idioma_id }}</li>
+                            <li>Sigla: {{ idioma.sigla }}</li>
+                            <li>Habilitado: {{ idioma.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_idioma' idioma.idioma_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_idioma' idioma.idioma_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_idioma' idioma.idioma_id %}" class="btn btn-warning w-100 {% if idioma.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_idioma' idioma.idioma_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ idioma.nombre_espanol }} | {{ idioma.nombre_nativo  }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Idiomas</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Idiomas.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Idiomas</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

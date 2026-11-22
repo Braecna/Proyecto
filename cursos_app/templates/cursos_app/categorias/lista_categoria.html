@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Categoria</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/categorias/categorias.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Categorias</h3>
+    <br>
+    <a href="{% url 'crear_categoria' %}"  type="button" class="btn btn-success">Agregar Categoria</a>
+
+
+
+    <table id="categoria" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Categoria</th>
+                <th>Habilitado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for categoria in object_list %}
+            <tr>
+                <td>{{ categoria.categoria_id }}</td>
+                <td>{{ categoria.n_categoria }}</td>
+                <td>{{ categoria.habilitado }}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Categoria</th>
+                <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for categoria in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ categoria.n_categoria }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ categoria.n_categoria }}</h5>
+                        <ul>
+                            <li>ID: {{ categoria.categoria_id }}</li>
+                            <li>Nombre Categoria: {{ categoria.n_categoria }}</li>
+                            <li>Habilitado: {{ categoria.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_categoria' categoria.categoria_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_categoria' categoria.categoria_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_categoria' categoria.categoria_id %}" class="btn btn-warning w-100 {% if categoria.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_categoria' categoria.categoria_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ categoria.n_categoria }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Categoria</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Categorias.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Categoria</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

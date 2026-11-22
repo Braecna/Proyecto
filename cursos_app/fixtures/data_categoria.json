@@ -1,0 +1,34 @@
+[
+    {
+        "model": "cursos_app.categoria",
+        "pk": 1,
+        "fields": {
+            "n_categoria": "Salud y Atención Clínica",
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.categoria",
+        "pk": 2,
+        "fields": {
+            "n_categoria": "Tecnología, Computación y Datos",
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.categoria",
+        "pk": 3,
+        "fields": {
+            "n_categoria": "Electricidad, Energía y Telecomunicaciones",
+            "habilitado": true
+        }
+    },
+    {
+        "model": "cursos_app.categoria",
+        "pk": 4,
+        "fields": {
+            "n_categoria": "Seguridad, Industria y Operaciones",
+            "habilitado": true
+        }
+    }
+]

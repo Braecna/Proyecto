@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Encargados</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/encargados/encargados.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Encargados</h3>
+    <br>
+    <a href="{% url 'crear_encargado' %}"  type="button" class="btn btn-success">Agregar Encargado</a>
+
+
+
+    <table id="encargados" class="table table-hover dt-left">
+        <thead>
+            <tr>
+            <th>ID Encargado</th>
+            <th>ID de Encargado</th>
+            <th>Habilitado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for encargado in object_list %}
+            <tr>
+                <td>{{ encargado.encargado_id }}</td>
+                <td>{{ encargado.profesor }}</td>
+                <td>{{ encargado.habilitado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+            <th>ID Encargado</th>
+            <th>ID de Encargado</th>
+            <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for encargado in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ encargado.encargado_id }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ encargado.profesor }}</h5>
+                        <ul>
+                            <li>ID Encargado: {{ encargado.encargado_id }}</li>
+                            <li>ID de Encargado: {{ encargado.profesor }}</li>
+                            <li>Habilitado: {{ encargado.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_encargado' encargado.encargado_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_encargado' encargado.encargado_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_encargado' encargado.encargado_id %}" class="btn btn-warning w-100 {% if encargado.encargado_id %}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_encargado' encargado.encargado_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ encargado.encargado_id }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Encargados</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado Encargados.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Encargados</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

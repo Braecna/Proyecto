@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Crear Categoria</title>
+{% endblock %}
+
+{% block script %}
+{% endblock %}
+
+{% block content %}
+<h1>Agregar Categoria</h1>
+<br>
+
+<form action="" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <br>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+{% endblock %}

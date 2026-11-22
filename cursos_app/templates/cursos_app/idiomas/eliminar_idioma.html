@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Eliminar Idioma</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Eliminar Idioma</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ idioma.idioma_id }}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">¿Esta seguro de eliminar el idioma: {{ idioma.nombre_idioma }}?</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">SI, eliminar Idioma</button>
+                    <a href="{% url 'lista_idioma' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ idioma.idioma_id  }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

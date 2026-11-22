@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Categoria</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Detalle de Categoria</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                {{ categoria.n_categoria }}
+            </div>
+            <div class="card-body">
+                <h6 class="card-title">ID de Categoria:</h6>
+                <p class="card-text">{% if categoria.categoria_id %}{{ categoria.categoria_id }}{% else %}--{% endif %}
+                </p>
+
+                <h6 class="card-title">Habilitado:</h6>
+                <p class="card-text">{% if categoria.habilitado %}{{ categoria.habilitado }}{% else %}--{% endif %}</p>
+            </div>
+            <div class="card-footer text-body-secondary">
+                {{ categoria.n_categoria }}
+            </div>
+        </div>
+        <br>
+        <a href="{% url 'lista_categoria' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}
