@@ -328,7 +328,7 @@ class ClienteForm(forms.ModelForm):
             'numero_domicilio': forms.TextInput(
                 attrs={
                     'class': 'form-control',
-                    'placeholder': 'Dirección...'
+                    'placeholder': 'Número de domicilio...'
                 }
             ),
             'provincia': forms.Select(
@@ -339,7 +339,7 @@ class ClienteForm(forms.ModelForm):
             'telefono': forms.TextInput(
                 attrs={
                     'class': 'form-control',
-                    'placeholder': 'Dirección...'
+                    'placeholder': '912345678...'
                 }
             ),
         }
