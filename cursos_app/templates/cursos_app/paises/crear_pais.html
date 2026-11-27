@@ -16,29 +16,4 @@
     <br>
     <button type="submit" class="btn btn-primary">Guardar</button>
 </form>
-<table id="paises" class="table table-hover dt-left">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre País</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for pais in object_list %}
-        <tr>
-            <td>{{ pais.pais_id }}</td>
-            <td>{{ pais.nombre_pais }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-
-    <tfoot>
-        <tr>
-            <th>ID</th>
-            <th>Nombre País</th>
-        </tr>
-    </tfoot>
-</table>
-
 {% endblock %}

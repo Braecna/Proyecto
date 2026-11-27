@@ -139,6 +139,31 @@ class categoriaDelete(DeleteView):
 class InscripcionViewSet(viewsets.ModelViewSet):
     queryset = Inscripcion.objects.all()
     serializer_class = InscripcionSerializer
+class InscripcionCreateView(CreateView):
+    model=mod.Inscripcion
+    form_class=forms.InscripcionForm
+    template_name='cursos_app/inscripciones/crear_inscripcion.html'
+    success_url=reverse_lazy('lista_inscripcion')
+class InscripcionListView(ListView):
+    model=Inscripcion
+    template_name='cursos_app/inscripciones/lista_inscripcion.html'
+class InscripcionDetailView(DetailView):
+    model=mod.Inscripcion
+    template_name='cursos_app/inscripciones/detalle_inscripcion.html'
+class Inscripcionedit(UpdateView):
+    model=mod.Inscripcion
+    form_class=forms.InscripcionForm
+    template_name='cursos_app/inscripciones/crear_inscripcion.html'
+    success_url=reverse_lazy('lista_inscripcion')
+class deshabilitarinscripcion(UpdateView):
+    model=mod.Inscripcion
+    form_class=forms.DeshabilitarInscripcion
+    template_name='cursos_app/inscripciones/crear_inscripcion.html'
+    success_url=reverse_lazy('lista_inscripcion')
+class InscripcionDelete(DeleteView):
+    model=mod.Inscripcion
+    success_url=reverse_lazy('lista_inscripcion')
+    template_name='cursos_app/inscripciones/eliminar_inscripcion.html'
 #---------------------------PAISES------------------------------------
 class paisViewSet(viewsets.ModelViewSet):
     queryset = mod.pais.objects.all()
@@ -148,7 +173,7 @@ class paisListView(ListView):
     template_name = 'cursos_app/paises/pais_list.html'
 class paisCreateView(CreateView):
     model = mod.pais
-    fields = ['nombre_pais']
+    form_class = forms.PaisForm
     template_name = 'cursos_app/paises/crear_pais.html'
     success_url = reverse_lazy('lista_pais')
 class paisDetailView(DetailView):
@@ -166,7 +191,7 @@ class deshabilitarPais(UpdateView):
     success_url = reverse_lazy('lista_pais')
 class paisDelete(DeleteView):
     model=mod.pais
-    success_url=('lista_pais')
+    success_url=reverse_lazy('lista_pais')
     template_name='cursos_app/paises/eliminar_pais.html'
 #---------------------------IDIOMAS------------------------------------
 class IdiomaViewSet(viewsets.ModelViewSet):
@@ -192,22 +217,11 @@ class deshabilitarIdioma(UpdateView):
     model=mod.Idioma
     form_class=forms.DeshabilitarIdioma
     template_name='cursos_app/idiomas/crear_idioma.html'
-    success_url=('lista_idioma')
+    success_url=reverse_lazy('lista_idioma')
 class idiomaDelete(DeleteView):
     model=mod.Idioma
     success_url=reverse_lazy('lista_idioma')
     template_name='cursos_app/idiomas/eliminar_idioma.html'
-#---------------------------CLIENTES------------------------------------
-class clientesViewSet(viewsets.ModelViewSet):
-    queryset = clientes.objects.all()
-    serializer_class = clientesSerializer
-class clientesListView(ListView):
-    model=mod.clientes
-    template_name='cursos_app/clientes/lista_cliente.html'
-class clientesCreateView(CreateView):
-    model = clientes
-    fields = ['user', 'direccion', 'numero_domicilio', 'provincia', 'telefono']
-    template_name = 'cursos_app/clientes/crear_clientes.html'
 #---------------------------PROVINCIAS------------------------------------
 class provinciaViewSet(viewsets.ModelViewSet):
     queryset = provincia.objects.all()

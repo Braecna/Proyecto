@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Detalle Inscripcion</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Detalle de Pais</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+                ID: {{ inscripcion.inscripcion_id }} | Usuario: {{ inscripcion.usuario }}
+            </div>
+            <div class="card-body">
+                <h6 class="card-title">Curso Inscrito:</h6>
+                <p class="card-text">{% if inscripcion.curso %}{{ inscripcion.curso }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">Fecha de Inscripción:</h6>
+                <p class="card-text">{% if inscripcion.fecha_inscripcion %}{{ inscripcion.fecha_inscripcion}}{% else %}--{% endif %}</p>
+            
+                <h6 class="card-title">Estado:</h6>
+                <p class="card-text">{% if inscripcion.estado %}{{ inscripcion.estado }}{% else %}--{% endif %}</p>
+                
+                <h6 class="card-title">Habilitado:</h6>
+                <p class="card-text">{% if inscripcion.habilitado %}{{ inscripcion.habilitado }}{% else %}--{% endif %}</p>
+            </div>
+            <div class="card-footer text-body-secondary">
+
+            </div>
+        </div>
+        <a href="{% url 'lista_inscripcion' %}"  type="button" class="btn btn-success">Regresar</a>
+    </div>
+</div>
+
+{% endblock %}

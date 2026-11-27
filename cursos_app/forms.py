@@ -383,3 +383,37 @@ class Deshabilitarcliente(forms.ModelForm):
         fields=[
             'habilitado'
         ]
+
+class InscripcionForm(forms.ModelForm):
+    class Meta:
+        model=mod.Inscripcion
+        fields=[
+            'curso',
+            'usuario',
+            'estado'
+        ]
+        widgets={
+            'curso': forms.Select(
+                attrs={
+                    'class': 'form-select'
+                }
+            ),
+            'usuario': forms.Select(
+                attrs={
+                    'class': 'form-select'
+                }
+            ),
+            'estado': forms.Select(
+                attrs={
+                    'class': 'form-select'
+                }
+
+            )
+
+        }
+class DeshabilitarInscripcion(forms.ModelForm):
+    class Meta:
+        model=mod.Inscripcion
+        fields=[
+            'habilitado'
+        ]

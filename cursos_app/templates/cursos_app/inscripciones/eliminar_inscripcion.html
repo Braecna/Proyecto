@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Eliminar Inscripción</title>
+{% endblock %}
+
+{% block content %}
+
+<h3>Eliminar Inscripción</h3>
+<br>
+
+<div class="row">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header">
+
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">¿Esta seguro de eliminar la inscripción de <strong>{{inscripcion.usuario }}</strong> en el curso de <strong>{{ inscripcion.curso }}</strong>?</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">SI, Eliminar</button>
+                    <a href="{% url 'lista_inscripcion' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

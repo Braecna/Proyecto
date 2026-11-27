@@ -11,7 +11,7 @@ enrutador.register(r'Inscripcion', views.InscripcionViewSet)
 enrutador.register(r'pais', views.paisViewSet)
 enrutador.register(r'Idioma', views.IdiomaViewSet)
 enrutador.register(r'region', views.regionViewSet)
-enrutador.register(r'clientes', views.clientesViewSet)
+enrutador.register(r'clientes', views.clienteViewSet)
 enrutador.register(r'provincia', views.provinciaViewSet)
 
 urlpatterns = [
@@ -71,6 +71,14 @@ urlpatterns = [
     path('encargados/<int:pk>/modificar_encargado',views.encargadoedit.as_view(),name='modificar_encargado'),
     path('encargados/<int:pk>/deshabilitar_encargado',views.deshabilitarEncargado.as_view(),name='deshabilitar_encargado'),
     path('encargados/<int:pk>/eliminar_encargado',views.encargadoDelete.as_view(),name='eliminar_encargado'),
+
+    path('inscripciones/lista_inscripcion',views.InscripcionListView.as_view(),name='lista_inscripcion'),
+    path('inscripciones/crear_inscripcion',views.InscripcionCreateView.as_view(),name='crear_inscripcion'),
+    path('inscripciones/<int:pk>/detalle_inscripcion',views.InscripcionDetailView.as_view(),name='detalle_inscripcion'),
+    path('inscripciones/<int:pk>/modificar_inscripcion',views.Inscripcionedit.as_view(),name='modificar_inscripcion'),
+    path('inscripciones/<int:pk>/deshabilitar_inscripcion',views.deshabilitarinscripcion.as_view(),name='deshabilitar_inscripcion'),
+    path('inscripciones/<int:pk>/eliminar_inscripcion',views.InscripcionDelete.as_view(),name='eliminar_inscripcion'),
+
     
 
 ]

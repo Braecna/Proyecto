@@ -58,14 +58,22 @@ class curso(models.Model):
         db_table = "curso"
         db_table_comment = "Tabla de cursos EduFlow"
         ordering = ['-destacado', 'curso_id']
+    def __str__(self):
+        return f'{self.n_curso}'    
 
 
 class Inscripcion(models.Model):
+    ESTADO = [
+    ('pendiente', 'Pendiente'),
+    ('confirmada', 'Confirmada'),
+    ('cancelada', 'Cancelada'),
+    ('finalizada', 'Finalizada'),
+    ]
     inscripcion_id= models.AutoField(primary_key=True)
     curso = models.ForeignKey(curso, on_delete=models.CASCADE, db_column='n_curso')
     usuario=models.ForeignKey('auth.User', on_delete=models.CASCADE, db_column='username')
     fecha_inscripcion = models.DateField(auto_now_add=True)
-    estado = models.CharField(max_length=50, null=False)
+    estado = models.CharField(max_length=50,choices=ESTADO, null=False)
     habilitado = models.BooleanField(int_habilitado,default=True,null=False,blank=False)
     class Meta:
         db_table_comment = "Tabla de inscripciones a cursos"

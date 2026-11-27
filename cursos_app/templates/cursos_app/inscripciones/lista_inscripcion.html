@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>Listado de Inscripciones</title>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/cursos_app/inscripciones/inscripciones.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3>Listado de Inscripciones</h3>
+    <br>
+    <a href="{% url 'crear_inscripcion' %}"  type="button" class="btn btn-success">Agregar Inscripción</a>
+
+
+
+    <table id="Inscripcion" class="table table-hover dt-left">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Curso</th>
+                <th>Usuario Inscrito</th>
+                <th>Fecha de Inscripción</th>
+                <th>Estado</th>
+                <th>Habilitado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for inscripcion in object_list %}
+            <tr>
+                <td>{{ inscripcion.inscripcion_id }}</td>
+                <td>{{ inscripcion.curso }}</td>
+                <td>{{ inscripcion.usuario }}</td>
+                <td>{{ inscripcion.fecha_inscripcion }}</td>
+                <td>{{ inscripcion.estado }}</td>
+                <td>{{ inscripcion.habilitado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Curso</th>
+                <th>Usuario Inscrito</th>
+                <th>Fecha de Inscripción</th>
+                <th>Estado</th>
+                <th>Habilitado</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="container my-4">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for inscripcion in object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header">
+                        {{ inscripcion.curso }} {{ inscripcion.usuario }}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">ID: {{ inscripcion.inscripcion_id }}</h5>
+                        <ul>
+                            <li>Fecha de Inscripción: {{ inscripcion.fecha_inscripcion }}</li>
+                            <li>Estado: {{ inscripcion.estado }}</li>
+                            <li>Habilitado: {{ inscripcion.habilitado }}</li>
+                        </ul>
+                        <div class="ms-auto d.flex gap-2">
+                            <a href="{% url 'detalle_inscripcion' inscripcion.inscripcion_id %}" class="btn btn-info w-100">Detalle</a>
+                            <a href="{% url 'modificar_inscripcion' inscripcion.inscripcion_id %}" class="btn btn-secondary w-100">Modificar</a>
+                            <a href="{% url 'deshabilitar_inscripcion' inscripcion.inscripcion_id %}" class="btn btn-warning w-100 {% if inscripcion.habilitado%}Deshabilitar{% else %}Habilitar{% endif %}">Deshabilitar</a>
+                            <a href="{% url 'eliminar_inscripcion' inscripcion.inscripcion_id %}"class="btn btn-danger w-100">Eliminar</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-body-secondary">
+                        {{ inscripcion.curso }} {{ inscripcion.usuario }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-header">Inscripciones</div>
+                    <div class="card-body">
+                        <h5 class="card-title">No hay datos</h5>
+                        <p class="card-text">No se han encontrado datos de Inscripciones.</p>
+                    </div>
+                    <div class="card-footer text-body-secondary">Inscripciones</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
