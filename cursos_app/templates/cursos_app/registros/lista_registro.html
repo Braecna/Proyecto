@@ -1,0 +1,61 @@
+<h3>Listado de registros</h3>
+<a href="{% url 'crear_registro' %}">Agregar registro</a>
+
+<table>
+    <thead>
+        <tr><th>Nombre</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for registro in object_list %}
+        <tr>
+            <td>{{ registro.nombre }}</td>
+            <td>{% if registro.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td>
+                <a href="{% url 'editar_registro' registro.pk %}">Editar</a>
+                <a href="{% url 'detalle_registro' registro.pk %}">Ver detalle</a>
+                {% if registro.habilitado %}
+                <button type="button" class="cambiar-estado"
+                    data-url="{% url 'cambiar_estado' registro.pk %}"
+                    data-current="true">Deshabilitar</button>
+                {% else %}
+                <button type="button" class="cambiar-estado"
+                    data-url="{% url 'cambiar_estado' registro.pk %}"
+                    data-current="false">Habilitar</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No se encontraron registros.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% csrf_token %}
+
+<script>
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.cambiar-estado');
+        if (!button) return;
+
+        const nextState = button.dataset.current !== 'true';
+        const formData = new FormData();
+        formData.append('habilitado', nextState);
+
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        fetch(button.dataset.url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData
+        })
+            .then(response => {
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    alert('No fue posible cambiar el estado del registro.');
+                }
+            })
+            .catch(error => console.error('Error al cambiar el estado:', error));
+    });
+</script>

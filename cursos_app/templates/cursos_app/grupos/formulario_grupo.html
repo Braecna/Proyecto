@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>{% if object %}Editar grupo{% else %}Agregar grupo{% endif %}</h3>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% url 'listado_grupos' %}">Volver</a>
+</form>
+{% endblock %}

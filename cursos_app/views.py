@@ -9,43 +9,75 @@ from . import serializer as ser
 from django.urls import reverse_lazy
 from .forms import RegionForm
 from . import forms
+from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.models import Group
 
-# Create your views here.
-def login_view(request):
-    if request.user.is_authenticated:
-        return redirect('inicio')
-
-    if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
-        password = request.POST.get('password', '')
-        user_model = get_user_model()
-        try:
-            account = user_model._default_manager.get(email__iexact=email)
-            username = account.get_username()
-        except (user_model.DoesNotExist, user_model.MultipleObjectsReturned):
-            username = email
-
-        user = authenticate(
-            request,
-            **{user_model.USERNAME_FIELD: username, 'password': password},
-        )
-
-        if user is not None:
-            login(request, user)
-            return redirect('inicio')
-
-        return render(request, 'login.html', {
-            'error': 'El correo o la contraseña no son correctos.',
-        }, status=401)
-
-    return render(request, 'login.html')
-
+@login_required
 def inicio(request):
     return render(request, 'inicio.html')
 
+def registro(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, "Registro Exitoso. ¡Bienvenido!")
+            return redirect('/')
+        else:
+            messages.error(request, "No ha sido posible Registrarlo. Por favor revise el formulario por errores.")
+    else:
+        form = UserCreationForm()
+    return render(request, 'registro.html', {'form':form})
 
 def pagina_no_encontrada(request, ruta_inexistente=None):
     return render(request, '404.html', status=404)
+
+
+class GroupBaseMixin(LoginRequiredMixin, PermissionRequiredMixin):
+    model = Group
+    context_object_name = 'group'
+
+
+class ListadoGrupos(GroupBaseMixin, ListView):
+    permission_required = 'auth.view_group'
+    template_name = 'cursos_app/grupos/lista_grupo.html'
+    context_object_name = 'groups'
+    queryset = Group.objects.prefetch_related(
+        'permissions', 'user_set'
+    ).order_by('name')
+
+
+class CrearGrupo(GroupBaseMixin, CreateView):
+    permission_required = 'auth.add_group'
+    form_class = forms.FormularioGrupo
+    template_name = 'cursos_app/grupos/formulario_grupo.html'
+    success_url = reverse_lazy('listado_grupos')
+
+
+class ActualizarGrupo(GroupBaseMixin, UpdateView):
+    permission_required = 'auth.change_group'
+    form_class = forms.FormularioGrupo
+    template_name = 'cursos_app/grupos/formulario_grupo.html'
+    success_url = reverse_lazy('listado_grupos')
+
+
+class DetalleGrupo(GroupBaseMixin, DetailView):
+    permission_required = 'auth.view_group'
+    template_name = 'cursos_app/grupos/detalle_grupo.html'
+    queryset = Group.objects.prefetch_related(
+        'permissions__content_type', 'user_set'
+    )
+
+
+class EliminarGrupo(GroupBaseMixin, DeleteView):
+    permission_required = 'auth.delete_group'
+    template_name = 'cursos_app/grupos/eliminar_grupo.html'
+    success_url = reverse_lazy('listado_grupos')
+
 
 
 
@@ -324,4 +356,6 @@ class clienteDelete(DeleteView):
     model=mod.clientes
     success_url=reverse_lazy('lista_cliente')
     template_name='cursos_app/clientes/eliminar_cliente.html'
+
+
 

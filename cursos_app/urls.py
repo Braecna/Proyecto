@@ -79,6 +79,10 @@ urlpatterns = [
     path('inscripciones/<int:pk>/deshabilitar_inscripcion',views.deshabilitarinscripcion.as_view(),name='deshabilitar_inscripcion'),
     path('inscripciones/<int:pk>/eliminar_inscripcion',views.InscripcionDelete.as_view(),name='eliminar_inscripcion'),
 
-    
+    path('grupos/', views.ListadoGrupos.as_view(), name='listado_grupos'),
+    path('grupos/crear/', views.CrearGrupo.as_view(), name='crear_grupo'),
+    path('grupos/<int:pk>/', views.DetalleGrupo.as_view(), name='detalle_grupo',),
+    path('grupos/<int:pk>/editar/', views.ActualizarGrupo.as_view(), name='actualizar_grupo',),
+    path('grupos/<int:pk>/eliminar/', views.EliminarGrupo.as_view(), name='group_delete',),
 
 ]

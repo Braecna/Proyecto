@@ -59,22 +59,28 @@
       </div>
       <nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm"><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="mantencion" href="{% url 'lista_pais' %}">Mantención</a><a
-          aria-current="page" class="transition-colors text-primary font-headline-sm" data-path="cursos"
-          href="#">Cursos</a><a
+          data-path="mantencion" href="{% url 'lista_pais' %}">Mantención</a><a aria-current="page"
+          class="transition-colors text-primary font-headline-sm" data-path="cursos" href="#">Cursos</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
           data-path="carreras-tecnicas" href="#">Carreras Técnicas</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
           data-path="certificaciones" href="#">Certificaciones</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
           data-path="empresas" href="#">Empresas</a></nav>
-      <div class="flex items-center gap-space-sm"><a
-          class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-primary-container hover:bg-surface-container-low hover:text-primary transition-colors"
-          data-path="iniciar-sesion" href="{% url 'login' %}">Iniciar Sesión</a><a
-          class="px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-colors"
-          data-path="registro" href="registro.html">Registrarse</a>
-        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-space-xs"><span
-            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      <div class="flex items-center gap-space-sm">
+        {% if request.user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit">Cerrar sesión</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}">Iniciar sesión</a>
+        <a href="{% url 'registro' %}">Registrarse</a>
+        {% endif %}
+
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-space-xs">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
       </div>
     </div>
   </header>
@@ -1142,7 +1148,7 @@
                     </div>
                   </div>
                 </div>
-                
+
                 <!-- Precios y Acciones -->
                 <div class="pt-space-sm">
                   <div class="flex items-baseline justify-between mb-space-sm">
@@ -1291,7 +1297,8 @@
                     </div>
                     <div class="flex items-center gap-1.5 text-on-surface-variant col-span-2">
                       <span class="material-symbols-outlined text-[16px] text-feedback-success">verified</span>
-                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Técnico en Toma de Muestras</span>
+                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Técnico en Toma de
+                        Muestras</span>
                     </div>
                   </div>
                 </div>
@@ -1344,7 +1351,8 @@
                 <div>
                   <div class="flex items-center gap-space-xs text-secondary mb-space-xs">
                     <span class="material-symbols-outlined text-[16px]">elderly</span>
-                    <span class="font-label-sm text-label-sm uppercase tracking-wide">Estándar ELEAM & ChileValora</span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-wide">Estándar ELEAM &
+                      ChileValora</span>
                   </div>
                   <h3
                     class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
@@ -1427,7 +1435,8 @@
                     Facturación Médica, Aranceles FONASA/ISAPRE y Gestión GES
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs line-clamp-2">
-                    Codificación de prestaciones clínicas, bonos electrónicos, activación de garantías explícitas GES/AUGE y
+                    Codificación de prestaciones clínicas, bonos electrónicos, activación de garantías explícitas
+                    GES/AUGE y
                     liquidación de cuentas hospitalarias.
                   </p>
                   <div
@@ -1805,7 +1814,8 @@
                     Diseño e Instalación de Sistemas Fotovoltaicos On-Grid (Tramitación TE4)
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs line-clamp-2">
-                    Dimensionamiento de arreglos solares, inversores, protecciones DC/AC y declaración eléctrica TE4 ante
+                    Dimensionamiento de arreglos solares, inversores, protecciones DC/AC y declaración eléctrica TE4
+                    ante
                     la Superintendencia de Electricidad y Combustibles (SEC).
                   </p>
                   <div
@@ -2273,7 +2283,8 @@
                     </div>
                     <div class="flex items-center gap-1.5 text-on-surface-variant col-span-2">
                       <span class="material-symbols-outlined text-[16px] text-feedback-success">verified</span>
-                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Gestión Logística + SENCE</span>
+                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Gestión Logística +
+                        SENCE</span>
                     </div>
                   </div>
                 </div>
@@ -2576,7 +2587,8 @@
                     </div>
                     <div class="flex items-center gap-1.5 text-on-surface-variant col-span-2">
                       <span class="material-symbols-outlined text-[16px] text-feedback-success">verified</span>
-                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Mantenimiento Industrial</span>
+                      <span class="font-body-sm text-body-sm text-on-surface">Certificado Mantenimiento
+                        Industrial</span>
                     </div>
                   </div>
                 </div>

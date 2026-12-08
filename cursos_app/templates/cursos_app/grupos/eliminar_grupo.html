@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Eliminar grupo</h3>
+<p>¿Deseas eliminar el grupo "{{ group.name }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a href="{% url 'listado_grupos' %}">Cancelar</a>
+</form>
+{% endblock %}

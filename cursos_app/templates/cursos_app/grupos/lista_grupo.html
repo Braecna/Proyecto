@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Grupos de usuarios</h3>
+
+{% if perms.auth.add_group %}
+<a href="{% url 'crear_grupo' %}" class="btn btn-success">
+    Agregar grupo
+</a>
+{% endif %}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Usuarios</th>
+            <th>Permisos</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for grupo in groups %}
+        <tr>
+            <td>{{ grupo.name }}</td>
+            <td>{{ grupo.user_set.count }}</td>
+            <td>{{ grupo.permissions.count }}</td>
+            <td>
+                <a href="{% url 'detalle_grupo' grupo.pk %}">Detalle</a>
+
+                {% if perms.auth.change_group %}
+                <a href="{% url 'actualizar_grupo' grupo.pk %}">Editar</a>
+                {% endif %}
+
+                {% if perms.auth.delete_group %}
+                <a href="{% url 'group_delete' grupo.pk %}">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay grupos registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

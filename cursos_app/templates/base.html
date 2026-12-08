@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +21,7 @@
     <script src="{% static 'js/datatables_default.js' %}"></script>
     {% block script %}{% endblock %}
 </head>
+
 <body>
     <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
         <div class="container-fluid">
@@ -34,6 +36,7 @@
                 <div class="navbar-nav ms-auto">
                     <a class="nav-link" href="{% url 'inicio' %}">Inicio</a>
                     <a class="nav-link" href="{% url 'lista_cliente' %}">Clientes</a>
+                    <a class="nav-link" href="{% url 'listado_grupos' %}">Grupos</a>
                     <a class="nav-link" href="{% url 'lista_curso' %}">Cursos</a>
                     <a class="nav-link" href="{% url 'lista_pais' %}">Pais</a>
                     <a class="nav-link" href="{% url 'lista_region' %}">Region</a>
@@ -43,6 +46,15 @@
                     <a class="nav-link" href="{% url 'lista_encargado' %}">Encargados</a>
                     <a class="nav-link" href="{% url 'lista_categoria' %}">Categorías</a>
                 </div>
+
+                {% if request.user.is_authenticated %}
+                <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">Cerrar sesión <i class="bi bi-box-arrow-right"></i></button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-secondary">Iniciar sesión <i class="bi bi-box-arrow-in-left"></i></a>
+                {% endif %}
             </div>
         </div>
     </nav>
@@ -54,4 +66,5 @@
     </main>
     {% block scriptsPagina %}{% endblock %}
 </body>
+
 </html>

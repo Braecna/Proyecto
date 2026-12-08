@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Grupo: {{ group.name }}</h3>
+
+<h4>Usuarios</h4>
+<ul>
+    {% for usuario in group.user_set.all %}
+    <li>{{ usuario.get_username }}</li>
+    {% empty %}
+    <li>Sin usuarios asignados.</li>
+    {% endfor %}
+</ul>
+
+<h4>Permisos</h4>
+<ul>
+    {% for permiso in group.permissions.all %}
+    <li>{{ permiso.content_type.app_label }}: {{ permiso.name }}</li>
+    {% empty %}
+    <li>Sin permisos asignados.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'listado_grupos' %}">Volver</a>
+{% endblock %}

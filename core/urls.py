@@ -16,13 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from cursos_app.views import inicio, login_view, pagina_no_encontrada
+#from cursos_app.views import inicio, login_view, pagina_no_encontrada
+from django.contrib.auth import views as auth_views
+
+from cursos_app import views
 
 urlpatterns = [
 
-    path('', inicio, name='inicio'),
-    path('login/', login_view, name='login'),
+    path('', views.inicio, name='inicio'),
+
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('logout', auth_views.LogoutView.as_view(), name='logout'),
+    path('registro/', views.registro, name='registro'),
+
     path('admin/', admin.site.urls),
     path('api/', include('cursos_app.urls')),
-    path('<path:ruta_inexistente>', pagina_no_encontrada, name='pagina_no_encontrada'),
+        path('<path:ruta_inexistente>', views.pagina_no_encontrada, name='pagina_no_encontrada',),
     ]

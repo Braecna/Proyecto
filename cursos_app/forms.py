@@ -1,5 +1,52 @@
 from django import forms
 from . import models as mod
+from django.contrib.auth.models import Group, Permission
+from django.contrib.auth import get_user_model
+
+class FormularioGrupo(forms.ModelForm):
+    permissions = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.select_related("content_type").order_by(
+            "content_type__app_label", "codename"
+        ),
+        widget=forms.CheckboxSelectMultiple,
+        required=False
+    )
+    usuarios = forms.ModelMultipleChoiceField(
+        queryset=get_user_model()._default_manager.all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple
+    )
+
+    class Meta:
+        model = Group
+        fields = ["name", "permissions"]
+        widgets = {
+            'name': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Nombre Grupo...',
+                    'type': 'text'
+                }
+            )}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['permissions'].queryset = Permission.objects.exclude(
+            content_type__app_label__in=[
+                'admin', 'auth', 'contenttypes', 'sessions']
+        )
+        if self.instance.pk:
+            self.fields["usuarios"].initial = self.instance.user_set.all()
+
+    def save(self, commit=True):
+        group = super().save(commit=commit)
+        if commit:
+            group.user_set.set(self.cleaned_data["usuarios"])
+        return group
+
+
+
+
 
 class RegionForm(forms.ModelForm):
     class Meta:
