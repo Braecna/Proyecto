@@ -57,16 +57,20 @@
             class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low border border-border-subtle font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary transition-colors"
             placeholder="Buscar cursos, habilidades..." type="text" /></div>
       </div>
-      <nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm"><a
-          class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="mantencion" href="{% url 'lista_pais' %}">Mantención</a><a aria-current="page"
-          class="transition-colors text-primary font-headline-sm" data-path="cursos" href="#">Cursos</a><a
+      <nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm">
+        {% if request.user.is_staff %}
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
+          data-path="mantencion" href="{% url 'lista_pais' %}">Mantención</a>
+        {% endif %}
+        <a aria-current="page" class="transition-colors text-primary font-headline-sm" data-path="cursos"
+          href="#">Cursos</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
           data-path="carreras-tecnicas" href="#">Carreras Técnicas</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
           data-path="certificaciones" href="#">Certificaciones</a><a
           class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="empresas" href="#">Empresas</a></nav>
+          data-path="empresas" href="#">Empresas</a>
+      </nav>
       <div class="flex items-center gap-space-sm">
         {% if request.user.is_authenticated %}
         <form action="{% url 'logout' %}" method="post">

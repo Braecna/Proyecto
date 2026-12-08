@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 <h3>Grupos de usuarios</h3>
@@ -9,7 +10,7 @@
 </a>
 {% endif %}
 
-<table class="table">
+<table id="grupos" class="table">
     <thead>
         <tr>
             <th>Nombre</th>
@@ -37,11 +38,11 @@
                 {% endif %}
             </td>
         </tr>
-        {% empty %}
-        <tr>
-            <td colspan="4">No hay grupos registrados.</td>
-        </tr>
         {% endfor %}
     </tbody>
 </table>
+{% endblock %}
+
+{% block scriptsPagina %}
+<script src="{% static 'js/cursos_app/grupos/grupos.js' %}"></script>
 {% endblock %}
