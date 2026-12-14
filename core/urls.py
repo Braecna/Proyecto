@@ -21,6 +21,19 @@ from django.contrib.auth import views as auth_views
 
 from cursos_app import views
 
+from drf_yasg import openapi
+from drf_yasg.views import get_schema_view
+
+vista_esquema = get_schema_view(
+  openapi.Info(
+    title='Documentación API Mi Aplicación',
+    default_version='v1.0.0',
+    description="Descripción general de los endpoints disponibles en Mi Aplicación",
+    contact=openapi.Contact(name='Nombre Desarrollador', email='correo_desarrollador@correo.com')
+    ),
+  public=True
+)
+
 urlpatterns = [
 
     path('', views.inicio, name='inicio'),
@@ -31,6 +44,10 @@ urlpatterns = [
     path('registro/', views.registro, name='registro'),
 
     path('admin/', admin.site.urls),
+
+        path("swagger/", vista_esquema.with_ui("swagger"), name="swagger"),
+    path("redoc/", vista_esquema.with_ui("redoc"), name="redoc"),
+    
     path('api/', include('cursos_app.urls')),
-        path('<path:ruta_inexistente>', views.pagina_no_encontrada, name='pagina_no_encontrada',),
+    path('<path:ruta_inexistente>', views.pagina_no_encontrada, name='pagina_no_encontrada',),
     ]
