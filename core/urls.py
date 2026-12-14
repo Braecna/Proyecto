@@ -26,10 +26,10 @@ from drf_yasg.views import get_schema_view
 
 vista_esquema = get_schema_view(
   openapi.Info(
-    title='Documentación API Mi Aplicación',
+    title='Documentación API "Cursos"',
     default_version='v1.0.0',
-    description="Descripción general de los endpoints disponibles en Mi Aplicación",
-    contact=openapi.Contact(name='Nombre Desarrollador', email='correo_desarrollador@correo.com')
+    description="API REST para gestionar cursos, categorías, encargados, inscripciones, clientes, idiomas y ubicaciones geográficas (países, regiones y provincias).",
+    contact=openapi.Contact(name='Brandon Aedo Cerna', email='brandon.aedo@inacapmail.cl')
     ),
   public=True
 )
@@ -47,7 +47,7 @@ urlpatterns = [
 
         path("swagger/", vista_esquema.with_ui("swagger"), name="swagger"),
     path("redoc/", vista_esquema.with_ui("redoc"), name="redoc"),
-    
+
     path('api/', include('cursos_app.urls')),
     path('<path:ruta_inexistente>', views.pagina_no_encontrada, name='pagina_no_encontrada',),
     ]
