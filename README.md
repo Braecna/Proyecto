@@ -2,6 +2,10 @@
 
 Se entregará la explicación del procedimiento realizado dentro de este proyecto, cuya finalidad es crear un sistema de cursos, contando con la posibilidad de implementar vistas, conexión con base de datos y generar los procedimientos CRUD (Create, Read, Update, Delete).
 
+## Permisos de acceso
+
+Las páginas CRUD y la API requieren autenticación y el permiso del modelo correspondiente: `view` para listar o consultar, `add` para crear, `change` para editar o deshabilitar y `delete` para eliminar. Por ejemplo, para cursos se utiliza `cursos_app.view_curso`. Asigna los permisos necesarios a los usuarios o sus grupos desde la administración de Django. Los grupos utilizan los permisos equivalentes de `auth`.
+
 ## 1. Crear ambiente virtual
 
 El primer procedimiento a realizar es generar un ambiente virtual, el que nos permitirá trabajar de forma segura en nuestro proyecto; este debe encontrarse en la carpeta raíz:
